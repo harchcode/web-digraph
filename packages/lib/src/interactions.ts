@@ -282,7 +282,14 @@ export function createGraphInteractions(
       mode = "create";
     }
     if (e.key === "Backspace" || e.key === "Delete") {
-      triggerDeleteSelectedItems();
+      // Do not delete anything while the user is typing in an input or
+      // another element on the page (#12).
+      if (
+        document.activeElement === document.body ||
+        document.activeElement === canvas
+      ) {
+        triggerDeleteSelectedItems();
+      }
     }
   };
 
