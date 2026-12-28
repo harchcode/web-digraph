@@ -2,9 +2,12 @@
 
 > A library to render a simple directed graph editor. See the demo at [https://web-digraph.hulahula.dev/](https://web-digraph.hulahula.dev/).
 
+> [!WARNING]
+> This library is not production ready, use it at your own risk.
+
 ## Overview
 
-This is a library for creating a simple directed graph. It was heavily inspired by [react-digraph](https://github.com/uber/react-digraph), but with less features, less polished, and less everything. However, it uses canvas instead of svg for rendering, giving much better performance, and have mobile/touchscreen support. Also, it is not using react, because we love imperative things. React is for the weak! (just kidding xD). The bundle size is also really small with no external dependencies, which is one thing I don't like the most about react-digraph.
+This is a library for creating a simple directed graph. It was heavily inspired by [react-digraph](https://github.com/uber/react-digraph), but with less features, less polished, and less everything. However, it uses canvas instead of svg for rendering, giving much better performance, much lower memory usage at scale, and have mobile/touchscreen support. It doesn't use React, so it isn't limited to React apps only. The bundle size is also really small with no external dependencies.
 
 Note that this is just a renderer, not something that you should use to store your actual node/edge data. Your actual data should live separately from this renderer.
 
@@ -23,7 +26,7 @@ npm install --save web-digraph
 
 ## Note about the versioning
 
-I admit, i made a grave mistake. I released v1, then years later, i remake it. I updated to v2 because there are many breaking changes. V1 and v2 were not really tested extensively. So now shortly after v2, i have ideas to improve it more, with breaking changes again.. But now I will not make the same mistake. I will just call the current version v3 alpha, and deprecate v1 and v2. So if i want to break things again, i can just call it v3 alpha 1, alpha 2, and so on. Absolutely no one is using this library yet anyway, so I think it is fine to just break things.
+I admit, i made a silly mistake. I released v1, then years later, i remake it. I updated to v2 because there are many breaking changes. V1 and v2 were not really tested extensively. So now shortly after v2, i have ideas to improve it more, with breaking changes again.. Now, I will just call the current version v3 alpha, and deprecate v1 and v2. So if i want to break things again, i can just call it v3 alpha 1, alpha 2, and so on.
 
 Changes from v2 to v3:
 
@@ -203,14 +206,10 @@ If you want a read-only graph, you can simply not mount the interaction. If you 
 **A**: Size, performance, and mobile support are the main reasons. `react-digraph` depends on D3 and other dependencies, which make it heavy. Also they use react and svg, which is not performant when the nodes and edges count are really big. Try 1000 nodes on react-digraph's example and then try 999999 (I am not joking) nodes on web-digraph's example and you will see the difference.
 
 **Q**: Why no react?  
-**A**: There are some reasons for this:
-
-- First, `react-digraph` already use React, so why should we do the same?
-- I am not a real fan of React. I just use React because of job's requirements xD
-- Well, actually I tried to use React at first xD But it is not performing as well as I wanted and the code becomes ugly very quick (maybe I am just not good with React). And I didn't even know about `react-digraph` at first. So after knowing about `react-digraph`, I immediately redo from scratch without React and copies `react-digraph`. xD
+**A**: I think React is not the right tool for this (or maybe I just have skill issues) as this is mostly canvas rendering. Using React's reactivity features can come at a performance cost, and the code can get messy quickly. That said, you can still use this library inside React or other frameworks/libraries (such as Vue, Svelte, Angular, etc.) by mounting the renderer to a `<canvas>` element on mount and calling `interactions.dispose()` on unmount/cleanup.
 
 **Q**: Is it production ready?  
-**A**: Use at your own risk! If you find any bugs, please let me know or create a PR. xD
+**A**: No, use at your own risk! If you find any bugs, please let me know or create a PR. xD
 
 **Q**: There are some missing event that I need, like `onViewMoved`, `onHoverChange`, etc.
 **A:** The core graph renderer is just a rendering engine, so it has no concept of events. All event handling lives in the Interaction layer. You can create a custom interaction layer tailored exactly to your needs, or submit a PR to add hooks into `createGraphInteractions`!
